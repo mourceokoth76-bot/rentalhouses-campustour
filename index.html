@@ -302,8 +302,8 @@ function unlockSelected(){
 <script>
 let rhItems = JSON.parse(localStorage.getItem('rhItems')||'[]');
 let rhViewers = JSON.parse(localStorage.getItem('rhViewers')||'[]');
-function rhSave(){ localStorage.setItem('rhItems',JSON.stringify(rhItems)); localStorage.setItem('rhViewers',JSON.stringify(rhViewers)); rhRender(); }
-function rhToggle(id){ document.getElementById(id).classList.toggle('rh-hidden'); }
+function rhSave(){ localStorage.setItem('rhItems',JSON.stringify(rhItems)); localStorage.setItem('rhViewers',JSON.stringify(rhViewers)); rhRender(); 
+                  function rhToggle(id){ var el=document.getElementById(id); if(!el) return; var h=el.style.display==='none'||el.classList.contains('rh-hidden'); if(h){ el.classList.remove('rh-hidden'); el.style.display='block'; } else { el.classList.add('rh-hidden'); el.style.display='none'; } }
 function rhOpenNewDash(){ if(document.getElementById('rhNewPass').value===String.fromCharCode(55,57,56,55,54)){ document.getElementById('rhNewDashboard').classList.remove('rh-hidden'); rhRender(); } else alert('Wrong password for New Dashboard'); }
 function rhRead(input,cb){ let f=input.files[0]; if(!f) return alert('Choose picture/video'); let r=new FileReader(); r.onload=e=>cb(e.target.result); r.readAsDataURL(f); }
 function rhCode(){ return 'RH-'+Math.floor(1000+Math.random()*9000); }
