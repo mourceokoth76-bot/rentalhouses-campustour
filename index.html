@@ -1,1 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Universities Info Zone</title>
+<style>
+body{font-family:sans-serif; margin:0; background:#f2f2f2;}
+.header{background:green; color:white; padding:15px; text-align:center;}
+.card{background:white; margin:15px; padding:12px; border-radius:12px;}
+.card img{width:100%; border-radius:12px; cursor:pointer; filter:blur(14px);}
+.card input{width:100%; padding:12px; font-size:16px; box-sizing:border-box; margin-top:8px;}
+.card button{width:100%; padding:12px; margin-top:8px; background:green; color:white; border:none; border-radius:8px; font-size:16px;}
+.fullbtn{background:black !important;}
+.timer{text-align:center; font-weight:bold; color:red;}
+#overlay{position:fixed; top:0; left:0; width:100%; height:100%; background:black; display:none; z-index:9999; justify-content:center; align-items:center; flex-direction:column;}
+#overlay img{max-width:100%; max-height:85%;}
+#closeBtn{background:white; color:black; width:90%; padding:14px; margin-top:10px; border:none; border-radius:10px; font-size:18px; font-weight:bold;}
+.adminBox{background:#111; color:white; margin:15px; padding:15px; border-radius:12px;}
+.adminBox input{width:100%; padding:12px; margin-top:8px; box-sizing:border-box;}
+.adminBox button{width:100%; padding:12px; margin-top:8px; background:orange; color:black; border:none; border-radius:8px; font-weight:bold;}
+.codeBox{background:white; color:black; padding:10px; border-radius:8px; margin-top:8px; font-size:14px; word-break:break-all;}
+.lockedMsg{text-align:center; color:red; font-weight:bold; font-size:13px;}
+</style>
+</head>
+<body>
 
+<div class="header">
+<h1>All Universities Info Zone</h1>
+<p>Blurred. Enter one-time code to unlock. Full Screen ONLY after unlock.</p>
+</div>
+
+<div class="card">
+<h2>1. Franco Fast Services</h2>
+<img id="pic1" src="info1.jpg" onclick="openFull('pic1')">
+<p class="lockedMsg" id="lock1">🔒 Locked - Enter code to view Full Screen</p>
+<button class="fullbtn" onclick="openFull('pic1')">🔍 View Full Screen</button>
+<input id="code1" placeholder="Enter one-time code for Pic 1">
+<button onclick="unlockPic('pic1','code1','1','timer1','lock1')">Unlock Picture 1</button>
+<p id="timer1" class="timer"></p>
+</div>
+
+<div class="card">
+<h2>2. Course Testimonial</h2>
+<img id="pic2" src="info2.jpg" onclick="openFull('pic2')">
+<p class="lockedMsg" id="lock2">🔒 Locked - Enter code to view Full Screen</p>
+<button class="fullbtn" onclick="openFull('pic2')">🔍 View Full Screen</button>
+<input id="code2" placeholder="Enter one-time code for Pic 2">
+<button onclick="unlockPic('pic2','code2','2','timer2','lock2')">Unlock Picture 2</button>
+<p id="timer2" class="timer"></p>
+</div>
+
+<div class="card">
+<h2>3. JOOUST Visionaries</h2>
+<img id="pic3" src="info3.jpg" onclick="openFull('pic3')">
+<p class="lockedMsg" id="lock3">🔒 Locked - Enter code to view Full Screen</p>
+<button class="fullbtn" onclick="openFull('pic3')">🔍 View Full Screen</button>
+<input id="code3" placeholder="Enter one-time code for Pic 3">
+<button onclick="unlockPic('pic3','code3','3','timer3','lock3')">Unlock Picture 3</button>
+<p id="timer3" class="timer"></p>
+</div>
+
+<div class="card">
+<h2>4. Counter Target</h2>
+<img id="pic4" src="info4.jpg" onclick="openFull('pic4')">
+<p class="lockedMsg" id="lock4">🔒 Locked - Enter code to view Full Screen</p>
+<button class="fullbtn" onclick="openFull('pic4')">🔍 View Full Screen</button>
+<input id="code4" placeholder="Enter one-time code for Pic 4">
+<button onclick="unlockPic('pic4','code4','4','timer4','lock4')">Unlock Picture 4</button>
+<p id="timer4" class="timer"></p>
+</div>
+
+<div class="card">
+<h2>5. Bingwatech</h2>
+<img id="pic5" src="info5.jpg" onclick="openFull('pic5')">
+<p class="lockedMsg" id="lock5">🔒 Locked - Enter code to view Full Screen</p>
+<button class="fullbtn" onclick="openFull('pic5')">🔍 View Full Screen</button>
+<input id="code5" placeholder="Enter one-time code for Pic 5">
+<button onclick="unlockPic('pic5','code5','5','timer5','lock5')">Unlock Picture 5</button>
+<p id="timer5" class="timer"></p>
+</div>
+
+<div class="card">
+<h2>6. JOOUST Lecture Hall</h2>
+<img id="pic6" src="info6.jpg" onclick="openFull('pic6')">
+<p class="lockedMsg" id="lock6">🔒 Locked - Enter code to view Full Screen</p>
+<button class="fullbtn" onclick="openFull('pic6')">🔍 View Full Screen</button>
+<input id="code6" placeholder="Enter one-time code for Pic 6">
+<button onclick="unlockPic('pic6','code6','6','timer6','lock6')">Unlock Picture 6</button>
+<p id="timer6" class="timer"></p>
+</div>
+
+<div class="adminBox">
+<h2>🔒 Admin Dashboard - Only You</h2>
+<input id="adminPass" type="password" placeholder="Admin Password - admin123">
+<button onclick="openAdmin()">Open Dashboard</button>
+<div id="adminPanel" style="display:none;">
+<p>Generate one-time code. Send to buyer. After use, it dies.</p>
+<div id="genButtons"></div>
+<div id="codeList" class="codeBox">No codes yet.</div>
+<button onclick="clearAllCodes()">🗑 Clear All Codes</button>
+</div>
+</div>
+
+<div id="overlay">
+<img id="overlayImg">
+<button id="closeBtn" onclick="closeFull()">✕ CLOSE FULL SCREEN</button>
+</div>
+
+<script>
+let allCodes = JSON.parse(localStorage.getItem('infozone_codes') || '{}');
+let usedCodes = JSON.parse(localStorage.getItem('infozone_used') || '[]');
+let unlocked = {}; // picId -> true if unlocked
+
+function saveCodes(){
+  localStorage.setItem('infozone_codes', JSON.stringify(allCodes));
+  localStorage.setItem('infozone_used', JSON.stringify(usedCodes));
+}
+
+// --- FULL SCREEN - ONLY AFTER UNLOCK ---
+function openFull(picId){
+  if(!unlocked[picId]){
+    alert('🔒 LOCKED!\n\nEnter one-time code to unlock this picture first.\nThen you can view Full Screen.');
+    return;
+  }
+  let src = document.getElementById(picId).src;
+  document.getElementById('overlay').style.display='flex';
+  document.getElementById('overlayImg').src=src;
+}
+function closeFull(){ document.getElementById('overlay').style.display='none'; }
+
+// --- UNLOCK ---
+function unlockPic(picId, codeId, picNum, timerId, lockId){
+  let code = document.getElementById(codeId).value.trim().toUpperCase();
+  if(!code){ alert('Enter code'); return; }
+  if(usedCodes.includes(code)){ alert('❌ This code is DEAD. Already used. Ask Admin for new code.'); return; }
+  if(allCodes[code] && allCodes[code]==picNum){
+    usedCodes.push(code);
+    delete allCodes[code];
+    saveCodes();
+    // UNLOCK
+    unlocked[picId]=true;
+    document.getElementById(picId).style.filter='blur(0px)';
+    document.getElementById(lockId).innerText='✅ Unlocked - Full Screen Now Available';
+    document.getElementById(lockId).style.color='green';
+    startTimer(picId, timerId, lockId);
+    alert('✅ Unlocked! Code is now DEAD. Tap View Full Screen now.');
+    renderCodes();
+  } else {
+    alert('❌ Wrong code for this picture.');
+  }
+}
+
+function startTimer(id, timerId, lockId){
+  let s=3600;
+  let t=setInterval(function(){
+    s--; let m=Math.floor(s/60); let sec=s%60;
+    document.getElementById(timerId).innerText='Time left: '+m+':'+(sec<10?'0':'')+sec;
+    if(s<=0){
+      clearInterval(t);
+      // LOCK AGAIN AFTER 1 HOUR
+      unlocked[id]=false;
+      document.getElementById(id).style.filter='blur(14px)';
+      document.getElementById(timerId).innerText='Time finished - Locked again';
+      document.getElementById(lockId).innerText='🔒 Locked - Enter code to view Full Screen';
+      document.getElementById(lockId).style.color='red';
+      closeFull();
+    }
+  },1000);
+}
+
+// --- ADMIN ---
+function openAdmin(){
+  if(document.getElementById('adminPass').value=='admin123'){
+    document.getElementById('adminPanel').style.display='block';
+    buildGenButtons();
+    renderCodes();
+  } else { alert('Wrong admin password'); }
+}
+function buildGenButtons(){
+  let html='';
+  for(let i=1;i<=6;i++){
+    html += '<button onclick="generateCode(\''+i+'\')">+ Generate Code for Picture '+i+'</button>';
+  }
+  document.getElementById('genButtons').innerHTML=html;
+}
+function generateCode(picNum){
+  let rand = Math.floor(1000 + Math.random()*9000);
+  let code = 'P'+picNum+'-'+rand;
+  allCodes[code]=picNum;
+  saveCodes();
+  renderCodes();
+  alert('New Code for Picture '+picNum+': '+code+'\nCopy and send to buyer.');
+}
+function renderCodes(){
+  let list = 'ACTIVE CODES:<br>';
+  let has=false;
+  for(let c in allCodes){ list += 'Pic '+allCodes[c]+' : <b>'+c+'</b><br>'; has=true; }
+  if(!has) list='No active codes.';
+  list += '<br>USED / DEAD: '+usedCodes.length+'<br>'+usedCodes.join(', ');
+  document.getElementById('codeList').innerHTML=list;
+}
+function clearAllCodes(){
+  if(confirm('Delete all codes?')){
+    allCodes={}; usedCodes=[]; saveCodes(); renderCodes();
+  }
+}
+</script>
+
+</body>
+  </html>
